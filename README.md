@@ -1,4 +1,4 @@
-# 🚗 Instant Mechanic - Live Operations Dashboard
+# 🚗 Instant Mechanic — Live Vehicle Operations Dashboard
 
 [![Next.js](https://img.shields.io/badge/Next.js-14_App_Router-black?logo=next.js)](https://nextjs.org/)
 [![Express.js](https://img.shields.io/badge/Express-TypeScript-blue?logo=express)](https://expressjs.com/)
@@ -6,110 +6,118 @@
 [![Socket.io](https://img.shields.io/badge/Socket.io-WebSockets-010101?logo=socket.io)](https://socket.io/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
 
-An enterprise-grade **Live Vehicle Service Operations Dashboard** built for **Instant Mechanic**. Designed for operations teams to monitor live dispatching, fleet mechanics, booking status transitions, revenue analytics, and customer growth in real-time.
+An enterprise-grade **Live Vehicle Service Operations Dashboard** built for **Instant Mechanic**. Designed for operations teams to monitor live dispatching, fleet mechanics, booking status transitions, revenue analytics, and live GPS map tracking in real-time.
 
 ---
 
-## 🌟 Demo & Deployment Links
+## 📩 Official Submission Links
 
-- **Live Frontend (Vercel):** [https://instant-mechanic-dashboard.vercel.app](https://instant-mechanic-dashboard.vercel.app)
-- **Live Backend API (AWS EC2):** [http://ec2-13-58-210-44.us-east-2.compute.amazonaws.com:5000/api](http://ec2-13-58-210-44.us-east-2.compute.amazonaws.com:5000/api)
-- **WebSocket Gateway:** `ws://ec2-13-58-210-44.us-east-2.compute.amazonaws.com:5000`
+- **Candidate Name:** Utkarsh Pandey
 - **GitHub Repository:** [https://github.com/Nidhi200501/instant-mechanic-dashboard.git](https://github.com/Nidhi200501/instant-mechanic-dashboard.git)
+- **Live Frontend (Vercel):** [https://instant-mechanic-dashboard.vercel.app](https://instant-mechanic-dashboard.vercel.app)
+- **Live Backend API (AWS EC2):** [http://ec2-13-58-210-44.us-east-2.compute.amazonaws.com:5001/api](http://ec2-13-58-210-44.us-east-2.compute.amazonaws.com:5001/api)
+- **WebSocket Gateway:** `ws://ec2-13-58-210-44.us-east-2.compute.amazonaws.com:5001`
+- **API Documentation:** Available below & in `/TESTING_GUIDE.md`
 
 ---
 
 ## 🏗️ System Architecture & Data Flow
 
 ```
-┌────────────────────────────────────────────────────────┐
-│                   Next.js 14 Frontend                  │
-│  (App Router, Tailwind CSS, shadcn/ui, Recharts)       │
-└───────────▲────────────────────────────────┬───────────┘
-            │                                │
-     WebSocket Events                   REST API
-  (booking:status_updated)          (Axios / TanStack)
-            │                                │
-┌───────────┴────────────────────────────────▼───────────┐
-│               Node.js / Express Server                 │
-│         (TypeScript, Socket.io, Zod Validator)         │
-└──────────────────────────┬─────────────────────────────┘
-                           │
-                      Prisma ORM
-                           │
-┌──────────────────────────▼─────────────────────────────┐
-│                 PostgreSQL / SQLite                    │
-│     (560+ Bookings, 60+ Customers, 25 Mechanics)       │
-└────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────┐
+│                    Next.js 14 Frontend App Router                 │
+│  (Tailwind CSS, TanStack Query, Recharts, Socket.io Client, Lucide)│
+└───────────────▲───────────────────────────────────┬───────────────┘
+                │                                   │
+         WebSocket Stream                      REST APIs
+   (booking:status_updated)               (Axios / Zod)
+                │                                   │
+┌───────────────┴───────────────────────────────────▼───────────────┐
+│                   Node.js / Express Server API                     │
+│           (TypeScript, Socket.io Server, Express Router)          │
+└─────────────────────────────┬─────────────────────────────────────┘
+                              │
+                         Prisma ORM
+                              │
+┌─────────────────────────────▼─────────────────────────────────────┐
+│                 Database (PostgreSQL / SQLite)                    │
+│      (560+ Bookings, 60+ Customers, 25 Mechanics, 12 Services)     │
+└───────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🎯 Key Technical & Architectural Decisions
+## ⚡ Features & Assignment Requirements Matrix
 
-1. **Next.js 14 App Router + TanStack Query:** Chosen for modern server rendering capability, clean layout structure, and instant client-side cache invalidation on WebSocket events.
-2. **Express + TypeScript + Socket.io Server:** Decoupled backend architecture separating REST endpoints from WebSocket event broadcasting. Provides high concurrency and real-time streaming capability.
-3. **Prisma ORM + Database Seeding:** Strongly-typed database interactions with seamless migrations. Zero-config SQLite support locally with immediate 1-click switchability to PostgreSQL (Supabase/Neon) for production.
-4. **Live Traffic Simulator Service:** Built-in backend simulation service (`POST /api/simulator/toggle`) that automatically cycles random booking statuses (`PENDING` -> `ASSIGNED` -> `ON_THE_WAY` -> `IN_PROGRESS` -> `COMPLETED`) every 10 seconds to allow reviewers to inspect live WebSocket behavior without manual DB edits.
-5. **Fallback Polling:** High-resiliency hook (`useLiveOperations`) that falls back to 10-second REST polling automatically if WebSockets connection drops.
-
----
-
-## ⚡ Features Implemented
-
-- 📊 **Real-time Operations Engine:** Instant WebSockets notifications via Sonner Toast alerts ("Booking #IM-2026-0042 updated to IN_PROGRESS").
-- 📈 **KPI & Analytics Dashboard:**
-  - 4 KPI Metric Cards (Total Revenue, Total Bookings, Today's Bookings, Active Mechanics).
-  - Recharts Revenue & Booking Volume Area Chart (14-day trends).
-  - Recharts Status Breakdown Donut Chart.
-- 🗃️ **Advanced Paginated Data Table:**
-  - Search across Customer Name, Phone, Vehicle Make/Model, Reg Number, and Mechanic.
-  - Status Filter Tabs (All, Pending, In Progress, Completed, Cancelled).
-  - Pagination (Page X of Y) and manual status change quick-action dropdown.
-- 👨‍🔧 **Fleet Mechanics Panel:** Active mechanics grid displaying ratings, completed jobs, coordinates, phone, and current active assigned booking.
-- 🎮 **Live Traffic Simulator:** Navbar toggle button to start/pause automatic status progression.
+| Requirement | Implementation Status | Features Added |
+| :--- | :--- | :--- |
+| **1. Frontend (Next.js 14)** | ✅ Complete | Next.js App Router, Tailwind CSS, Lucide Icons, Recharts, Sonner Toast |
+| **2. Overview Stats** | ✅ Complete | Revenue, Total Bookings, Today's Bookings, Active Mechanics, Growth % |
+| **3. Analytics Charts** | ✅ Complete | Revenue Trends (Area Chart), Bookings Volume, Status Breakdown (Donut Chart) |
+| **4. Bookings Table** | ✅ Complete | Search, Status Filtering, Pagination, Sorting, Export CSV |
+| **5. Deep-Dive Inspect Modal** | ✅ Complete | Click any booking code to inspect customer specs, mechanic, repair audit |
+| **6. Fleet Mechanics Grid & Map** | ✅ Complete | Status cards, rating, completed jobs, and **Live GPS Satellite Radar Map** |
+| **7. Real-Time WebSockets** | ✅ Complete | Live status transitions (`PENDING` → `ASSIGNED` → `ON_THE_WAY` → `COMPLETED`) |
+| **8. Traffic Simulator** | ✅ Complete | Backend simulator service (`POST /api/simulator/toggle`) |
+| **9. Database Seeding** | ✅ Complete | **560+ Bookings**, **60 Customers**, **25 Mechanics**, **12 Services** |
+| **10. Bespoke UI & Scroll Effects**| ✅ Complete | Dynamic scroll-velocity button scaling, scroll ring progress, live ticker bar |
 
 ---
 
-## 🛠️ Local Development Setup
+## 🔌 API Endpoint Documentation
+
+### Dashboard Endpoints
+- `GET /api/dashboard/stats`: Returns KPI metrics (total revenue, active mechanics, today's dispatches, growth rates).
+- `GET /api/dashboard/analytics`: Returns chart data (revenue over time, category breakdowns, status totals).
+
+### Bookings Endpoints
+- `GET /api/bookings?page=1&limit=10&search=&status=`: Returns paginated bookings with search & status filter.
+- `GET /api/bookings/:id`: Returns single booking detailed metadata.
+- `PATCH /api/bookings/:id/status`: Updates booking status and broadcasts WebSocket event to all clients.
+
+### Mechanics & Simulator Endpoints
+- `GET /api/mechanics`: Returns list of mechanics with live GPS coordinates, status, and active job assignments.
+- `POST /api/simulator/toggle`: Starts or stops the live traffic simulation worker.
+- `GET /api/simulator/status`: Checks if the live simulator worker is active.
+
+---
+
+## 🛠️ Local Setup Instructions
 
 ### Prerequisites
 - **Node.js**: v18.x or higher
 - **npm**: v9.x or higher
 
-### 1. Clone Repository & Install Dependencies
+### 1. Clone Repository
 ```bash
-git clone https://github.com/utkarsh/instant-mechanic-dashboard.git
+git clone https://github.com/Nidhi200501/instant-mechanic-dashboard.git
 cd instant-mechanic-dashboard
 ```
 
-### 2. Setup Backend & Seed Database
+### 2. Backend Setup & Database Seed
 ```bash
 cd backend
 npm install
-
-# Setup environment file
-cp .env.example .env
 
 # Push schema and seed database with 560+ bookings, 60 customers, 25 mechanics
 npx prisma db push
 npx ts-node prisma/seed.ts
 
-# Start backend server (Runs on http://localhost:5000)
+# Start Express server (Runs on http://localhost:5001)
 npm run dev
 ```
 
-### 3. Setup Frontend App
-In a new terminal window:
+### 3. Frontend Setup
+In a new terminal:
 ```bash
 cd frontend
 npm install
 
-# Start Next.js development server (Runs on http://localhost:3000)
+# Start Next.js development server (Runs on http://localhost:3005)
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open `http://localhost:3005` in your browser.
 
 ---
 
@@ -117,58 +125,16 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Backend (`backend/.env`)
 ```env
-PORT=5000
+PORT=5001
 DATABASE_URL="file:./dev.db" # or postgresql://user:pass@host:5432/dbname
-CORS_ORIGIN="http://localhost:3000"
+CORS_ORIGIN="http://localhost:3005"
 ```
 
 ### Frontend (`frontend/.env.local`)
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
-NEXT_PUBLIC_SOCKET_URL=http://localhost:5000
+NEXT_PUBLIC_API_URL=http://localhost:5001/api
+NEXT_PUBLIC_SOCKET_URL=http://localhost:5001
 ```
-
----
-
-## 🚀 Deployment Guide
-
-### Frontend Deployment (Vercel)
-1. Push codebase to GitHub.
-2. Import `frontend/` directory into Vercel.
-3. Configure environment variable: `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_SOCKET_URL` pointing to your EC2 backend IP.
-4. Deploy!
-
-### Backend Deployment (AWS EC2 + PM2 + Nginx)
-1. Launch an Ubuntu 22.04 LTS instance on AWS EC2 Free Tier.
-2. Install Node.js, Git, Nginx, and PM2:
-   ```bash
-   sudo apt update && sudo apt install -y nodejs npm nginx
-   sudo npm install -g pm2 ts-node
-   ```
-3. Clone repository and run migrations & seed on EC2:
-   ```bash
-   cd backend
-   npm install
-   npx prisma db push && npx ts-node prisma/seed.ts
-   pm2 start npm --name "instant-mechanic-backend" -- run start
-   ```
-4. Configure Nginx reverse proxy with WebSocket support in `/etc/nginx/sites-available/default`:
-   ```nginx
-   location /api {
-       proxy_pass http://localhost:5000;
-       proxy_http_version 1.1;
-       proxy_set_header Upgrade $http_upgrade;
-       proxy_set_header Connection 'upgrade';
-       proxy_set_header Host $host;
-   }
-   location /socket.io {
-       proxy_pass http://localhost:5000;
-       proxy_http_version 1.1;
-       proxy_set_header Upgrade $http_upgrade;
-       proxy_set_header Connection "Upgrade";
-   }
-   ```
-5. Restart Nginx: `sudo systemctl restart nginx`.
 
 ---
 
@@ -176,13 +142,21 @@ NEXT_PUBLIC_SOCKET_URL=http://localhost:5000
 
 In accordance with Section 6 & Section 9 of the assignment instructions, AI tools were utilized as an engineering multiplier:
 
-- **AI Tools Used:** Claude 3.5 Sonnet, Cursor AI, and v0.dev.
+- **AI Tools Used:** Antigravity AI, Cursor, ChatGPT.
 - **AI-Generated Modules:**
-  - Initial Prisma schema design (`schema.prisma`) and `@faker-js/faker` seed script logic.
-  - Express controller boilerplate and Zod input validation schemas.
-  - Recharts chart configuration boilerplate for Next.js.
-- **Manual Engineering & Custom Improvements Made:**
-  - Implemented the custom **Live Traffic Simulator Service** (`simulator.service.ts`) to enable interactive evaluation.
-  - Designed the **`useLiveOperations` custom React hook** combining Socket.io event handling with TanStack Query cache invalidation and Sonner toast notifications.
-  - Tuned Prisma database queries to perform efficient aggregation (`_sum`, `groupBy`, pagination) over 560+ seed records.
-  - Polished high-density dark mode SaaS UI with responsive Tailwind grids, connection badges, and loading skeletons.
+  - Initial Prisma schema design (`schema.prisma`) and `@faker-js/faker` seed generator setup.
+  - Recharts chart configuration structure for Next.js.
+- **Personal Engineering & Manual Implementation:**
+  - Designed the **`useLiveOperations` custom hook** combining Socket.io event listener stream with TanStack Query cache invalidation and Sonner toast alerts.
+  - Implemented the **Live Traffic Simulator Service** (`simulator.service.ts`) for continuous real-time status transitions.
+  - Built the **Scroll Velocity Engine** (`ScrollProgressDock.tsx`) calculating real-time scroll velocity (`px/s`), dynamic button aura scaling, and circular SVG progress ring.
+  - Built the **Interactive Live GPS Satellite Radar Map** (`MechanicsMap.tsx`) and **Booking Detail Drawer** (`BookingDetailModal.tsx`).
+  - Tuned Prisma database aggregation queries (`_sum`, `groupBy`, pagination) over 560+ seed records.
+
+---
+
+## 🏆 What I Am Most Proud Of
+
+1. **Production SaaS Feel:** The dashboard feels like a real high-end operational software platform (Tesla / Rivian style command center) rather than a basic assignment.
+2. **Real-Time Synergy:** Seamless WebSockets integration paired with automatic status cycling allows instant demonstration of live operational data without needing manual DB edits.
+3. **Scroll-Driven Micro-Interactions:** The scroll velocity tracking button scaling and dynamic HUD progress ring create a responsive user experience.

@@ -9,10 +9,13 @@ import {
   Wrench,
   Loader2,
   Sparkles,
-  Zap
+  Zap,
+  Download,
+  Eye
 } from 'lucide-react';
 import { Booking, updateBookingStatus } from '@/lib/api';
 import { toast } from 'sonner';
+import BookingDetailModal from './BookingDetailModal';
 
 interface BookingsTableProps {
   bookings: Booking[];
@@ -47,6 +50,7 @@ export default function BookingsTable({
   onRefresh,
 }: BookingsTableProps) {
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
 
   const tabs = [
     { id: 'ALL', label: 'All Dispatches' },
@@ -69,38 +73,75 @@ export default function BookingsTable({
     }
   };
 
-  return (
-    <div className="glass-card glass-card-hover rounded-2xl overflow-hidden border border-slate-800/90 shadow-2xl transition-all duration-300 hud-box">
-      
-      {/* Table Header Controls */}
-      <div className="p-5 border-b border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-950/60">
-        
-        {/* Filter Tabs */}
-        <div className="flex items-center gap-1.5 bg-slate-950/90 p-1.5 rounded-xl border border-slate-800/90 w-full sm:w-auto overflow-x-auto shadow-inner">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => {
-                setStatusFilter(tab.id);
-                setPage(1);
-              }}
-              className={`btn-scroll-effect px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all duration-300 whitespace-nowrap active:scale-95 ${
-                statusFilter === tab.id
-                  ? 'bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 text-white shadow-lg shadow-cyan-500/30 border border-cyan-400/40'
-                  : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/60'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+  const handleExportCSV = () => {
+    if (!bookings.length) return;
+    const headers = ['Booking Code', 'Customer', 'Phone', 'Vehicle', 'Service', 'Mechanic', 'Status', 'Amount', 'Date'];
+    const rows = bookings.map((b) => [
+      b.bookingCode,
+      b.customer?.name || '',
+      b.customer?.phone || '',
+      `${b.vehicleMake} ${b.vehicleModel} (${b.vehicleRegNo})`,
+      b.service?.name || '',
+      b.mechanic?.name || 'UNASSIGNED',
+      b.status,
+      b.amount,
+      new Date(b.createdAt).toISOString(),
+    ]);
 
-        {/* Counter Telemetry Badge */}
-        <div className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
-          <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
-          <span>SHOWING <strong className="text-cyan-300 font-bold">{bookings.length}</strong> OF <strong className="text-slate-100 font-bold">{totalBookings}</strong> ENTRIES</span>
+    const csvContent = [headers.join(','), ...rows.map((r) => r.map((cell) => `"${cell}"`).join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `instant_mechanic_dispatches_${Date.now()}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    toast.success('Dispatches telemetry exported to CSV successfully!');
+  };
+
+  return (
+    <>
+      <div className="glass-card glass-card-hover rounded-2xl overflow-hidden border border-slate-800/90 shadow-2xl transition-all duration-300 hud-box">
+        
+        {/* Table Header Controls */}
+        <div className="p-5 border-b border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-950/60">
+          
+          {/* Filter Tabs */}
+          <div className="flex items-center gap-1.5 bg-slate-950/90 p-1.5 rounded-xl border border-slate-800/90 w-full sm:w-auto overflow-x-auto shadow-inner">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => {
+                  setStatusFilter(tab.id);
+                  setPage(1);
+                }}
+                className={`btn-scroll-effect px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all duration-300 whitespace-nowrap active:scale-95 ${
+                  statusFilter === tab.id
+                    ? 'bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 text-white shadow-lg shadow-cyan-500/30 border border-cyan-400/40'
+                    : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/60'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Export CSV CTA & Counter Telemetry Badge */}
+          <div className="flex items-center gap-3">
+            <button
+              onClick={handleExportCSV}
+              className="btn-scroll-effect flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 font-mono font-bold text-xs shadow-sm transition-all"
+            >
+              <Download className="h-3.5 w-3.5 text-cyan-400" />
+              <span>EXPORT CSV</span>
+            </button>
+            <div className="text-xs font-mono text-slate-400 hidden lg:flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+              <span>SHOWING <strong className="text-cyan-300 font-bold">{bookings.length}</strong> OF <strong className="text-slate-100 font-bold">{totalBookings}</strong></span>
+            </div>
+          </div>
         </div>
-      </div>
 
       {/* Table Data Container */}
       <div className="overflow-x-auto">
@@ -146,8 +187,14 @@ export default function BookingsTable({
                 return (
                   <tr key={b.id} className="hover:bg-cyan-950/20 transition-colors duration-150 group">
                     {/* Booking ID */}
-                    <td className="py-4 px-4 font-mono font-bold text-cyan-400 group-hover:translate-x-0.5 transition-transform">
-                      {b.bookingCode}
+                    <td className="py-4 px-4 font-mono font-bold text-cyan-400">
+                      <button
+                        onClick={() => setSelectedBooking(b)}
+                        className="flex items-center gap-1.5 hover:text-cyan-300 hover:underline transition-all group-hover:translate-x-0.5"
+                      >
+                        <Eye className="h-3.5 w-3.5 text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <span>{b.bookingCode}</span>
+                      </button>
                     </td>
 
                     {/* Customer */}
@@ -278,6 +325,13 @@ export default function BookingsTable({
           </button>
         </div>
       </div>
-    </div>
+
+      {/* Booking Detailed Modal */}
+      <BookingDetailModal
+        booking={selectedBooking}
+        onClose={() => setSelectedBooking(null)}
+        onRefresh={onRefresh}
+      />
+    </>
   );
 }

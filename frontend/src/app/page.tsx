@@ -8,7 +8,9 @@ import KpiCards from '@/components/dashboard/KpiCards';
 import AnalyticsCharts from '@/components/dashboard/AnalyticsCharts';
 import BookingsTable from '@/components/dashboard/BookingsTable';
 import MechanicsGrid from '@/components/dashboard/MechanicsGrid';
+import MechanicsMap from '@/components/dashboard/MechanicsMap';
 import { useLiveOperations } from '@/hooks/useLiveOperations';
+
 import {
   fetchDashboardStats,
   fetchDashboardAnalytics,
@@ -149,7 +151,7 @@ export default function DashboardPage() {
                     : 'bg-slate-950/80 text-slate-400 hover:text-slate-100 border border-slate-800'
                 }`}
               >
-                Overview Telemetry
+                Overview
               </button>
               <button
                 onClick={() => setActiveTab('bookings')}
@@ -159,7 +161,7 @@ export default function DashboardPage() {
                     : 'bg-slate-950/80 text-slate-400 hover:text-slate-100 border border-slate-800'
                 }`}
               >
-                Live Bookings Table
+                Live Bookings
               </button>
               <button
                 onClick={() => setActiveTab('mechanics')}
@@ -169,7 +171,17 @@ export default function DashboardPage() {
                     : 'bg-slate-950/80 text-slate-400 hover:text-slate-100 border border-slate-800'
                 }`}
               >
-                Fleet Mechanics ({mechanics?.length || 0})
+                Fleet Grid ({mechanics?.length || 0})
+              </button>
+              <button
+                onClick={() => setActiveTab('map')}
+                className={`btn-scroll-effect px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                  activeTab === 'map'
+                    ? 'bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 text-white border border-cyan-400/50 shadow-lg shadow-cyan-500/25'
+                    : 'bg-slate-950/80 text-slate-400 hover:text-slate-100 border border-slate-800'
+                }`}
+              >
+                GPS Radar Map
               </button>
             </div>
           </div>
@@ -180,27 +192,30 @@ export default function DashboardPage() {
               <KpiCards stats={stats} isLoading={isStatsLoading} />
               <AnalyticsCharts analytics={analytics} isLoading={isAnalyticsLoading} />
 
-              <div className="mt-8">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-base font-bold text-slate-100">Live Recent Bookings</h3>
-                  <button
-                    onClick={() => setActiveTab('bookings')}
-                    className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
-                  >
-                    View All Bookings →
-                  </button>
+              <div className="mt-8 space-y-6">
+                <MechanicsMap mechanics={mechanics || []} isLoading={isMechanicsLoading} />
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <h3 className="text-base font-bold text-slate-100">Live Recent Bookings</h3>
+                    <button
+                      onClick={() => setActiveTab('bookings')}
+                      className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
+                    >
+                      View All Bookings →
+                    </button>
+                  </div>
+                  <BookingsTable
+                    bookings={bookingsData?.data || []}
+                    totalBookings={bookingsData?.meta?.total || 0}
+                    page={page}
+                    setPage={setPage}
+                    totalPages={bookingsData?.meta?.totalPages || 1}
+                    statusFilter={statusFilter}
+                    setStatusFilter={setStatusFilter}
+                    isLoading={isBookingsLoading}
+                    onRefresh={handleRefreshAll}
+                  />
                 </div>
-                <BookingsTable
-                  bookings={bookingsData?.data || []}
-                  totalBookings={bookingsData?.meta?.total || 0}
-                  page={page}
-                  setPage={setPage}
-                  totalPages={bookingsData?.meta?.totalPages || 1}
-                  statusFilter={statusFilter}
-                  setStatusFilter={setStatusFilter}
-                  isLoading={isBookingsLoading}
-                  onRefresh={handleRefreshAll}
-                />
               </div>
             </>
           )}
@@ -223,7 +238,7 @@ export default function DashboardPage() {
             </div>
           )}
 
-          {/* Tab 3: Fleet Mechanics */}
+          {/* Tab 3: Fleet Mechanics Grid */}
           {activeTab === 'mechanics' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -238,7 +253,14 @@ export default function DashboardPage() {
             </div>
           )}
 
-          {/* Tab 4: Analytics Dedicated */}
+          {/* Tab 4: Mechanics Radar Map Dedicated */}
+          {activeTab === 'map' && (
+            <div className="space-y-4">
+              <MechanicsMap mechanics={mechanics || []} isLoading={isMechanicsLoading} />
+            </div>
+          )}
+
+          {/* Tab 5: Analytics Dedicated */}
           {activeTab === 'analytics' && (
             <div className="space-y-6">
               <KpiCards stats={stats} isLoading={isStatsLoading} />

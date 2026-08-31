@@ -11,7 +11,8 @@ import {
   Sparkles,
   Cpu,
   Zap,
-  Activity
+  Activity,
+  Navigation
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -25,6 +26,7 @@ export default function Sidebar({ activeTab, setActiveTab, isConnected }: Sideba
     { id: 'overview', label: 'Telemetry Overview', icon: LayoutDashboard, tag: 'LIVE' },
     { id: 'bookings', label: 'Bookings Matrix', icon: CalendarCheck, tag: 'LOGS' },
     { id: 'mechanics', label: 'Fleet Mechanics', icon: Users, tag: 'GRID' },
+    { id: 'map', label: 'GPS Radar Map', icon: Navigation, tag: 'RADAR' },
     { id: 'analytics', label: 'Revenue Analytics', icon: BarChart3, tag: 'DATA' },
   ];
 
