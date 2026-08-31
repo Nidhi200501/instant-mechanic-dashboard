@@ -325,6 +325,7 @@ export default function BookingsTable({
           </button>
         </div>
       </div>
+    </div>
 
       {/* Booking Detailed Modal */}
       <BookingDetailModal
