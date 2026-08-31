@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Search, Bell, Play, Square, Calendar, UserCheck } from 'lucide-react';
+import { Search, Bell, Play, Square, Calendar, Zap, Sparkles } from 'lucide-react';
 import { toggleSimulator } from '@/lib/api';
 import { toast } from 'sonner';
 
@@ -27,7 +27,7 @@ export default function Header({
       setIsSimulatorActive(res.isRunning);
       if (res.isRunning) {
         toast.success('Live Simulator Activated', {
-          description: 'Booking statuses will automatically shift every 10 seconds to simulate real ops activity.',
+          description: 'Booking statuses will automatically shift every 10 seconds to simulate live traffic.',
         });
       } else {
         toast.info('Live Simulator Paused', {
@@ -42,68 +42,74 @@ export default function Header({
   };
 
   return (
-    <header className="h-16 border-b border-slate-800 bg-slate-900/80 backdrop-blur-md px-6 flex items-center justify-between sticky top-0 z-20">
-      {/* Search Input */}
-      <div className="relative w-80">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+    <header className="h-16 glass-header px-6 flex items-center justify-between sticky top-0 z-20 transition-all duration-300">
+      {/* Search Input with Glow & Focus Effect */}
+      <div className="relative w-80 group">
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-indigo-400 transition-colors" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search bookings, customers, vehicles..."
-          className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-4 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+          placeholder="Search bookings, customers, vehicles... (press '/' to focus)"
+          className="w-full bg-slate-950/80 border border-slate-800/90 rounded-xl pl-10 pr-4 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500/70 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-200 shadow-inner"
         />
       </div>
 
-      {/* Right Controls */}
-      <div className="flex items-center gap-4">
+      {/* Right Toolbar Controls */}
+      <div className="flex items-center gap-3.5">
         {/* Date Range Badge */}
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 text-xs font-medium">
-          <Calendar className="h-3.5 w-3.5 text-slate-400" />
+        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800/80 text-slate-300 text-xs font-medium shadow-sm">
+          <Calendar className="h-3.5 w-3.5 text-indigo-400" />
           <span>Last 30 Days</span>
         </div>
 
-        {/* Live Simulator Toggle Switch */}
+        {/* Premium Animated Live Simulator Switch */}
         <button
           onClick={handleToggleSimulator}
           disabled={isToggling}
-          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-200 shadow-sm ${
+          className={`shimmer-button flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 shadow-lg ${
             isSimulatorActive
-              ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-300 hover:bg-emerald-900/80 shadow-emerald-500/20 ring-1 ring-emerald-500/40'
-              : 'bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800/80'
+              ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-emerald-500/25 ring-2 ring-emerald-400/50 hover:scale-105 active:scale-95'
+              : 'bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 text-white shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-105 active:scale-95'
           }`}
         >
           {isSimulatorActive ? (
             <>
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
               </span>
-              <Square className="h-3.5 w-3.5 fill-emerald-400 text-emerald-400" />
-              <span>Simulator ON</span>
+              <Square className="h-3.5 w-3.5 fill-white text-white" />
+              <span className="tracking-wide">SIMULATOR ACTIVE</span>
             </>
           ) : (
             <>
-              <Play className="h-3.5 w-3.5 fill-indigo-400 text-indigo-400" />
-              <span>Start Live Simulation</span>
+              <Sparkles className="h-3.5 w-3.5 text-amber-300 animate-pulse" />
+              <Play className="h-3.5 w-3.5 fill-white text-white" />
+              <span className="tracking-wide">START LIVE SIMULATION</span>
             </>
           )}
         </button>
 
         {/* Notification Bell */}
-        <button className="relative p-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-all">
+        <button className="relative p-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-all duration-200 active:scale-95 border border-slate-800/60">
           <Bell className="h-4 w-4" />
+          <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-indigo-500 animate-ping" />
           <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-indigo-500" />
         </button>
 
         {/* Admin Profile */}
-        <div className="flex items-center gap-2.5 pl-2 border-l border-slate-800">
-          <div className="h-8 w-8 rounded-full bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center text-indigo-300 font-bold text-xs">
-            OP
+        <div className="flex items-center gap-2.5 pl-3 border-l border-slate-800/80">
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 p-0.5 shadow-md shadow-indigo-500/20">
+            <div className="h-full w-full bg-slate-950 rounded-[10px] flex items-center justify-center text-indigo-300 font-extrabold text-xs">
+              OP
+            </div>
           </div>
           <div className="hidden md:block">
-            <p className="text-xs font-semibold text-slate-200 leading-tight">Ops Dispatcher</p>
-            <p className="text-[10px] text-slate-400">Headquarters</p>
+            <p className="text-xs font-bold text-slate-200 leading-tight">Ops Dispatcher</p>
+            <p className="text-[10px] font-medium text-emerald-400 flex items-center gap-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Headquarters
+            </p>
           </div>
         </div>
       </div>
