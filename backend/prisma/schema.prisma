@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  phone     String
+  avatar    String?
+  createdAt DateTime  @default(now())
+  bookings  Booking[]
+}
+
+model Mechanic {
+  id            String    @id @default(cuid())
+  name          String
+  phone         String
+  status        String    @default("AVAILABLE") // AVAILABLE | ON_JOB | OFFLINE
+  rating        Float     @default(5.0)
+  completedJobs Int       @default(0)
+  latitude      Float
+  longitude     Float
+  avatar        String?
+  createdAt     DateTime  @default(now())
+  bookings      Booking[]
+}
+
+model Service {
+  id          String    @id @default(cuid())
+  name        String
+  category    String    // REPAIR | MAINTENANCE | EMERGENCY
+  description String?
+  price       Float
+  bookings    Booking[]
+}
+
+model Booking {
+  id           String   @id @default(cuid())
+  bookingCode  String   @unique
+  customerId   String
+  customer     Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  mechanicId   String?
+  mechanic     Mechanic? @relation(fields: [mechanicId], references: [id], onDelete: SetNull)
+  serviceId    String
+  service      Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  vehicleMake  String
+  vehicleModel String
+  vehicleYear  Int
+  vehicleRegNo String
+  status       String   @default("PENDING") // PENDING | ASSIGNED | ON_THE_WAY | IN_PROGRESS | COMPLETED | CANCELLED
+  amount       Float
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
