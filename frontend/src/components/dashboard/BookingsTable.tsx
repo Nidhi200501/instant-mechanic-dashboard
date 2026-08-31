@@ -9,7 +9,7 @@ import {
   Wrench,
   Loader2,
   Sparkles,
-  ArrowRight
+  Zap
 } from 'lucide-react';
 import { Booking, updateBookingStatus } from '@/lib/api';
 import { toast } from 'sonner';
@@ -27,12 +27,12 @@ interface BookingsTableProps {
 }
 
 const STATUS_BADGES: Record<string, { label: string; bg: string; text: string; border: string }> = {
-  PENDING: { label: 'PENDING', bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/40 shadow-amber-500/10' },
-  ASSIGNED: { label: 'ASSIGNED', bg: 'bg-indigo-500/10', text: 'text-indigo-400', border: 'border-indigo-500/40 shadow-indigo-500/10' },
-  ON_THE_WAY: { label: 'ON THE WAY', bg: 'bg-blue-500/10', text: 'text-blue-400', border: 'border-blue-500/40 shadow-blue-500/10' },
-  IN_PROGRESS: { label: 'IN PROGRESS', bg: 'bg-purple-500/10', text: 'text-purple-400', border: 'border-purple-500/40 shadow-purple-500/10' },
-  COMPLETED: { label: 'COMPLETED', bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/40 shadow-emerald-500/10' },
-  CANCELLED: { label: 'CANCELLED', bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/40 shadow-rose-500/10' },
+  PENDING: { label: 'PENDING', bg: 'bg-amber-500/15', text: 'text-amber-300', border: 'border-amber-500/40 shadow-amber-500/10' },
+  ASSIGNED: { label: 'ASSIGNED', bg: 'bg-indigo-500/15', text: 'text-indigo-300', border: 'border-indigo-500/40 shadow-indigo-500/10' },
+  ON_THE_WAY: { label: 'ON THE WAY', bg: 'bg-cyan-500/15', text: 'text-cyan-300', border: 'border-cyan-500/40 shadow-cyan-500/10' },
+  IN_PROGRESS: { label: 'IN PROGRESS', bg: 'bg-purple-500/15', text: 'text-purple-300', border: 'border-purple-500/40 shadow-purple-500/10' },
+  COMPLETED: { label: 'COMPLETED', bg: 'bg-emerald-500/15', text: 'text-emerald-300', border: 'border-emerald-500/40 shadow-emerald-500/10' },
+  CANCELLED: { label: 'CANCELLED', bg: 'bg-rose-500/15', text: 'text-rose-300', border: 'border-rose-500/40 shadow-rose-500/10' },
 };
 
 export default function BookingsTable({
@@ -49,7 +49,7 @@ export default function BookingsTable({
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
   const tabs = [
-    { id: 'ALL', label: 'All Bookings' },
+    { id: 'ALL', label: 'All Dispatches' },
     { id: 'PENDING', label: 'Pending' },
     { id: 'IN_PROGRESS', label: 'In Progress' },
     { id: 'COMPLETED', label: 'Completed' },
@@ -60,7 +60,7 @@ export default function BookingsTable({
     try {
       setUpdatingId(bookingId);
       await updateBookingStatus(bookingId, newStatus);
-      toast.success(`Booking status updated to ${newStatus}`);
+      toast.success(`Dispatch status updated to ${newStatus}`);
       onRefresh();
     } catch (err) {
       toast.error('Failed to update status');
@@ -70,10 +70,12 @@ export default function BookingsTable({
   };
 
   return (
-    <div className="glass-card rounded-2xl overflow-hidden border border-slate-800/80 shadow-2xl transition-all duration-300">
+    <div className="glass-card glass-card-hover rounded-2xl overflow-hidden border border-slate-800/90 shadow-2xl transition-all duration-300 hud-box">
+      
       {/* Table Header Controls */}
-      <div className="p-5 border-b border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-950/40">
-        {/* Animated Filter Tabs */}
+      <div className="p-5 border-b border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-950/60">
+        
+        {/* Filter Tabs */}
         <div className="flex items-center gap-1.5 bg-slate-950/90 p-1.5 rounded-xl border border-slate-800/90 w-full sm:w-auto overflow-x-auto shadow-inner">
           {tabs.map((tab) => (
             <button
@@ -82,10 +84,10 @@ export default function BookingsTable({
                 setStatusFilter(tab.id);
                 setPage(1);
               }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 whitespace-nowrap active:scale-95 ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all duration-300 whitespace-nowrap active:scale-95 ${
                 statusFilter === tab.id
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-600/30'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                  ? 'bg-gradient-to-r from-cyan-600 via-indigo-600 to-pink-600 text-white shadow-lg shadow-cyan-500/30 border border-cyan-400/30'
+                  : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/60'
               }`}
             >
               {tab.label}
@@ -93,30 +95,30 @@ export default function BookingsTable({
           ))}
         </div>
 
-        {/* Counter Badge */}
-        <div className="text-xs font-medium text-slate-400 flex items-center gap-1.5">
-          <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
-          <span>Showing <strong className="text-slate-200 font-extrabold">{bookings.length}</strong> of <strong className="text-slate-200 font-extrabold">{totalBookings}</strong> dispatches</span>
+        {/* Counter Telemetry Badge */}
+        <div className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+          <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+          <span>SHOWING <strong className="text-cyan-300 font-bold">{bookings.length}</strong> OF <strong className="text-slate-100 font-bold">{totalBookings}</strong> ENTRIES</span>
         </div>
       </div>
 
       {/* Table Data Container */}
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-slate-950/80 text-slate-400 font-extrabold border-b border-slate-800/80 uppercase tracking-wider text-[10px]">
+          <thead className="bg-slate-950/90 text-slate-400 font-mono font-bold border-b border-slate-800/90 uppercase tracking-widest text-[10px]">
             <tr>
-              <th className="py-4 px-4">Booking Code</th>
-              <th className="py-4 px-4">Customer</th>
-              <th className="py-4 px-4">Vehicle</th>
-              <th className="py-4 px-4">Service Required</th>
-              <th className="py-4 px-4">Fleet Mechanic</th>
-              <th className="py-4 px-4">Live Status</th>
-              <th className="py-4 px-4">Amount</th>
-              <th className="py-4 px-4">Timestamp</th>
-              <th className="py-4 px-4 text-right">Quick Dispatch Action</th>
+              <th className="py-4 px-4">CODE</th>
+              <th className="py-4 px-4">CUSTOMER</th>
+              <th className="py-4 px-4">VEHICLE</th>
+              <th className="py-4 px-4">SERVICE</th>
+              <th className="py-4 px-4">MECHANIC UNIT</th>
+              <th className="py-4 px-4">STATUS</th>
+              <th className="py-4 px-4">YIELD</th>
+              <th className="py-4 px-4">TIMESTAMP</th>
+              <th className="py-4 px-4 text-right">ACTION</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/50 text-slate-200 font-medium">
+          <tbody className="divide-y divide-slate-800/60 text-slate-200 font-medium">
             {isLoading ? (
               Array.from({ length: 6 }).map((_, idx) => (
                 <tr key={idx} className="animate-pulse">
@@ -127,8 +129,8 @@ export default function BookingsTable({
               ))
             ) : bookings.length === 0 ? (
               <tr>
-                <td colSpan={9} className="py-16 text-center text-slate-500 font-medium">
-                  No operational bookings found matching filter criteria.
+                <td colSpan={9} className="py-16 text-center text-slate-500 font-mono">
+                  No active operational dispatches found matching criteria.
                 </td>
               </tr>
             ) : (
@@ -142,16 +144,16 @@ export default function BookingsTable({
                 });
 
                 return (
-                  <tr key={b.id} className="hover:bg-indigo-950/20 transition-colors duration-150 group">
+                  <tr key={b.id} className="hover:bg-cyan-950/20 transition-colors duration-150 group">
                     {/* Booking ID */}
-                    <td className="py-4 px-4 font-mono font-bold text-indigo-400 group-hover:translate-x-0.5 transition-transform">
+                    <td className="py-4 px-4 font-mono font-bold text-cyan-400 group-hover:translate-x-0.5 transition-transform">
                       {b.bookingCode}
                     </td>
 
                     {/* Customer */}
                     <td className="py-4 px-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="h-8 w-8 rounded-xl bg-slate-800/80 flex items-center justify-center text-slate-300 font-bold overflow-hidden border border-slate-700/80 shadow-sm shrink-0">
+                        <div className="h-8 w-8 rounded-xl bg-slate-900 flex items-center justify-center text-slate-300 font-bold overflow-hidden border border-slate-700/80 shadow-sm shrink-0">
                           {b.customer?.avatar ? (
                             <img src={b.customer.avatar} alt={b.customer.name} className="h-full w-full object-cover" />
                           ) : (
@@ -171,7 +173,7 @@ export default function BookingsTable({
                         <Car className="h-4 w-4 text-slate-400 shrink-0" />
                         <div>
                           <p className="font-semibold text-slate-200">{b.vehicleMake} {b.vehicleModel}</p>
-                          <span className="text-[10px] bg-slate-950 text-slate-300 px-2 py-0.5 rounded-md font-mono border border-slate-800">
+                          <span className="text-[10px] bg-slate-950 text-cyan-300 px-2 py-0.5 rounded-md font-mono border border-slate-800">
                             {b.vehicleRegNo}
                           </span>
                         </div>
@@ -181,8 +183,8 @@ export default function BookingsTable({
                     {/* Service */}
                     <td className="py-4 px-4">
                       <div className="flex items-center gap-2">
-                        <Wrench className="h-3.5 w-3.5 text-indigo-400 shrink-0" />
-                        <span className="font-semibold">{b.service?.name || 'General Repair'}</span>
+                        <Wrench className="h-3.5 w-3.5 text-pink-400 shrink-0" />
+                        <span className="font-semibold text-slate-200">{b.service?.name || 'General Repair'}</span>
                       </div>
                     </td>
 
@@ -193,47 +195,47 @@ export default function BookingsTable({
                           <img
                             src={b.mechanic.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${b.mechanic.name}`}
                             alt={b.mechanic.name}
-                            className="h-6 w-6 rounded-full object-cover border border-slate-700 shrink-0"
+                            className="h-6 w-6 rounded-full object-cover border border-cyan-500/50 shrink-0"
                           />
                           <div>
                             <p className="font-semibold text-slate-200">{b.mechanic.name}</p>
-                            <p className="text-[10px] font-bold text-amber-400">★ {b.mechanic.rating}</p>
+                            <p className="text-[10px] font-mono text-amber-400">★ {b.mechanic.rating}</p>
                           </div>
                         </div>
                       ) : (
-                        <span className="text-[11px] text-slate-500 italic font-normal">Unassigned</span>
+                        <span className="text-[11px] text-slate-500 font-mono italic">UNASSIGNED</span>
                       )}
                     </td>
 
                     {/* Status Badge */}
                     <td className="py-4 px-4">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold border ${badge.bg} ${badge.text} ${badge.border} shadow-sm`}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold border ${badge.bg} ${badge.text} ${badge.border} shadow-sm`}
                       >
-                        <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-current animate-ping" />
                         {badge.label}
                       </span>
                     </td>
 
                     {/* Amount */}
-                    <td className="py-4 px-4 font-black text-slate-100 text-sm">
+                    <td className="py-4 px-4 font-black font-mono text-cyan-300 text-sm">
                       ${b.amount.toFixed(2)}
                     </td>
 
                     {/* Timestamp */}
-                    <td className="py-4 px-4 text-slate-400 text-[11px] font-medium">
+                    <td className="py-4 px-4 text-slate-400 text-[11px] font-mono">
                       {formattedDate}
                     </td>
 
                     {/* Quick Action Selector */}
                     <td className="py-4 px-4 text-right">
                       {updatingId === b.id ? (
-                        <Loader2 className="h-4 w-4 text-indigo-400 animate-spin ml-auto" />
+                        <Loader2 className="h-4 w-4 text-cyan-400 animate-spin ml-auto" />
                       ) : (
                         <select
                           value={b.status}
                           onChange={(e) => handleStatusChange(b.id, e.target.value)}
-                          className="bg-slate-950 border border-slate-800 text-slate-300 text-[11px] font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 cursor-pointer shadow-sm hover:border-slate-700 transition-all"
+                          className="bg-slate-950 border border-slate-800 text-slate-300 text-[11px] font-mono font-semibold rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 cursor-pointer shadow-sm hover:border-slate-700 transition-all"
                         >
                           <option value="PENDING">Set Pending</option>
                           <option value="ASSIGNED">Set Assigned</option>
@@ -253,26 +255,26 @@ export default function BookingsTable({
       </div>
 
       {/* Pagination Footer */}
-      <div className="p-4 border-t border-slate-800/80 flex items-center justify-between bg-slate-950/60">
-        <p className="text-xs font-medium text-slate-400">
-          Page <strong className="text-slate-200 font-extrabold">{page}</strong> of{' '}
-          <strong className="text-slate-200 font-extrabold">{totalPages || 1}</strong>
+      <div className="p-4 border-t border-slate-800/90 flex items-center justify-between bg-slate-950/80">
+        <p className="text-xs font-mono text-slate-400">
+          PAGE <strong className="text-cyan-300 font-bold">{page}</strong> OF{' '}
+          <strong className="text-slate-100 font-bold">{totalPages || 1}</strong>
         </p>
 
         <div className="flex items-center gap-2">
           <button
             onClick={() => setPage(Math.max(1, page - 1))}
             disabled={page === 1}
-            className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-40 text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow-sm"
+            className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-40 text-xs font-mono font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow-sm"
           >
-            <ChevronLeft className="h-4 w-4" /> Previous
+            <ChevronLeft className="h-4 w-4" /> PREV
           </button>
           <button
             onClick={() => setPage(Math.min(totalPages, page + 1))}
             disabled={page >= totalPages}
-            className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-40 text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow-sm"
+            className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-40 text-xs font-mono font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow-sm"
           >
-            Next <ChevronRight className="h-4 w-4" />
+            NEXT <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>

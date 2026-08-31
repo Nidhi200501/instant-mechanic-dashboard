@@ -17,6 +17,8 @@ import {
   fetchSimulatorStatus
 } from '@/lib/api';
 
+import ScrollProgressDock from '@/components/layout/ScrollProgressDock';
+
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState('overview');
   const [searchQuery, setSearchQuery] = useState('');
@@ -213,6 +215,12 @@ export default function DashboardPage() {
           )}
         </main>
       </div>
+
+      {/* Floating HUD Emergency Dispatch & Progress Controller */}
+      <ScrollProgressDock
+        isSimulatorActive={isSimulatorActive}
+        onTriggerSimulator={() => setIsSimulatorActive(true)}
+      />
     </div>
   );
 }
