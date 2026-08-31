@@ -29,11 +29,11 @@ export default function Sidebar({ activeTab, setActiveTab, isConnected }: Sideba
   ];
 
   return (
-    <aside className="w-64 bg-[#050914]/95 border-r border-slate-800/90 flex flex-col h-screen sticky top-0 z-30 shrink-0 backdrop-blur-2xl hud-box">
+    <aside className="w-64 bg-[#030612]/95 border-r border-slate-800/90 flex flex-col h-screen sticky top-0 z-30 shrink-0 backdrop-blur-2xl hud-box">
       
       {/* Cyber Brand Header */}
       <div className="p-5 border-b border-slate-800/90 flex items-center gap-3">
-        <div className="relative h-11 w-11 rounded-2xl bg-gradient-to-br from-cyan-500 via-indigo-600 to-pink-500 p-0.5 shadow-xl shadow-cyan-500/20 group cursor-pointer">
+        <div className="relative h-11 w-11 rounded-2xl bg-gradient-to-br from-cyan-500 via-purple-600 to-pink-500 p-0.5 shadow-xl shadow-cyan-500/20 group cursor-pointer">
           <div className="h-full w-full bg-slate-950 rounded-[14px] flex items-center justify-center text-cyan-400 group-hover:text-pink-400 transition-colors">
             <Wrench className="h-5 w-5 transform -rotate-12 group-hover:rotate-0 transition-transform duration-300" />
           </div>
@@ -44,13 +44,13 @@ export default function Sidebar({ activeTab, setActiveTab, isConnected }: Sideba
             INSTANT MECHANIC
           </h1>
           <p className="text-[10px] font-mono text-cyan-400 font-bold tracking-widest uppercase mt-1 flex items-center gap-1">
-            <Zap className="h-2.5 w-2.5 text-cyan-400 fill-cyan-400" /> TELEMETRY v3.8
+            <Zap className="h-2.5 w-2.5 text-cyan-400 fill-cyan-400 animate-pulse" /> TELEMETRY v3.9
           </p>
         </div>
       </div>
 
       {/* Cyber Navigation Links */}
-      <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+      <nav className="flex-1 p-4 space-y-2.5 overflow-y-auto">
         <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500 px-3.5 mb-2 flex items-center justify-between">
           <span>NAVIGATION MATRIX</span>
           <Cpu className="h-3 w-3 text-cyan-500/70" />
@@ -62,10 +62,10 @@ export default function Sidebar({ activeTab, setActiveTab, isConnected }: Sideba
             <button
               key={item.id}
               onClick={() => setActiveTab(item.id)}
-              className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-bold transition-all duration-300 group relative ${
+              className={`btn-scroll-effect w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-bold transition-all duration-300 group relative ${
                 isActive
-                  ? 'bg-gradient-to-r from-cyan-600 via-indigo-600 to-pink-600 text-white shadow-xl shadow-cyan-500/25 border border-cyan-400/40 scale-[1.02]'
-                  : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/80 border border-transparent'
+                  ? 'bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 text-white shadow-xl shadow-cyan-500/25 border border-cyan-400/50 scale-[1.02]'
+                  : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/90 border border-transparent'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -86,7 +86,7 @@ export default function Sidebar({ activeTab, setActiveTab, isConnected }: Sideba
       </nav>
 
       {/* System Telemetry Core Radar Widget */}
-      <div className="p-4 border-t border-slate-800/90 bg-slate-950/80">
+      <div className="p-4 border-t border-slate-800/90 bg-slate-950/90">
         <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800/90 space-y-2 shadow-inner">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -112,7 +112,7 @@ export default function Sidebar({ activeTab, setActiveTab, isConnected }: Sideba
               <span className="text-cyan-400 font-bold">100% ONLINE</span>
             </div>
             <div className="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden p-0.5 border border-slate-800">
-              <div className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full w-full animate-pulse" />
+              <div className="h-full bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 rounded-full w-full animate-pulse" />
             </div>
           </div>
         </div>
@@ -120,3 +120,4 @@ export default function Sidebar({ activeTab, setActiveTab, isConnected }: Sideba
     </aside>
   );
 }
+

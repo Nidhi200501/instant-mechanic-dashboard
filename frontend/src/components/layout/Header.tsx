@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Search, Bell, Play, Square, Calendar, Sparkles, Activity, ShieldCheck, Command } from 'lucide-react';
+import { Search, Bell, Play, Square, Calendar, Sparkles, Activity, ShieldCheck, Command, Radio } from 'lucide-react';
 import { toggleSimulator } from '@/lib/api';
 import { toast } from 'sonner';
 
@@ -60,8 +60,8 @@ export default function Header({
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search bookings, customers, vehicles..."
-          className="w-full bg-slate-950/90 border border-slate-800/90 rounded-xl pl-10 pr-12 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/70 focus:ring-2 focus:ring-cyan-500/20 transition-all duration-200 shadow-inner"
+          placeholder="Search bookings, mechanics, vehicles..."
+          className="w-full bg-slate-950/90 border border-slate-800/90 rounded-xl pl-10 pr-12 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/80 focus:ring-2 focus:ring-cyan-500/20 transition-all duration-300 shadow-inner"
         />
         <kbd className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] font-mono text-slate-400">
           <Command className="h-2.5 w-2.5" /> /
@@ -69,19 +69,19 @@ export default function Header({
       </div>
 
       {/* Center Telemetry System Status Badge */}
-      <div className="hidden lg:flex items-center gap-4 px-4 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800/90 text-xs font-mono text-slate-300">
+      <div className="hidden lg:flex items-center gap-4 px-4 py-1.5 rounded-xl bg-slate-950/90 border border-slate-800/90 text-xs font-mono text-slate-300 shadow-inner">
         <div className="flex items-center gap-1.5 text-emerald-400">
           <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
           <span className="font-bold">SYSTEM ONLINE</span>
         </div>
         <span className="text-slate-700">|</span>
         <div className="flex items-center gap-1.5 text-slate-400">
-          <Activity className="h-3.5 w-3.5 text-cyan-400" />
+          <Activity className="h-3.5 w-3.5 text-cyan-400 animate-pulse" />
           <span>LATENCY:</span>
           <span className="text-cyan-300 font-bold">{latency}ms</span>
         </div>
         <span className="text-slate-700">|</span>
-        <div className="flex items-center gap-1.5 text-indigo-400">
+        <div className="flex items-center gap-1.5 text-purple-400">
           <ShieldCheck className="h-3.5 w-3.5" />
           <span>AES-256</span>
         </div>
@@ -96,14 +96,14 @@ export default function Header({
           <span className="font-mono text-[11px]">30-DAY TELEMETRY</span>
         </div>
 
-        {/* Live Simulator Toggle CTA with Shimmer & Glow */}
+        {/* Live Simulator Toggle CTA with Scroll Effect */}
         <button
           onClick={handleToggleSimulator}
           disabled={isToggling}
-          className={`shimmer-button flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 shadow-lg ${
+          className={`btn-scroll-effect shimmer-button flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 border shadow-lg ${
             isSimulatorActive
-              ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white shadow-emerald-500/30 ring-2 ring-emerald-400/50 hover:scale-105 active:scale-95'
-              : 'bg-gradient-to-r from-cyan-600 via-indigo-600 to-pink-600 text-white shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 active:scale-95'
+              ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white border-emerald-400/50 shadow-emerald-500/30'
+              : 'bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 text-white border-cyan-400/50 shadow-cyan-500/30'
           }`}
         >
           {isSimulatorActive ? (
@@ -124,10 +124,10 @@ export default function Header({
           )}
         </button>
 
-        {/* Notifications Icon with Pulse Badge */}
+        {/* Notifications Icon with Pulse Badge & Scroll Effect */}
         <button 
           aria-label="View notifications"
-          className="relative p-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-all duration-200 active:scale-95 border border-slate-800/80"
+          className="btn-scroll-effect relative p-2 rounded-xl text-slate-400 hover:text-slate-100 bg-slate-950/80 hover:bg-slate-900 border border-slate-800/90 transition-all duration-200 active:scale-95"
         >
           <Bell className="h-4 w-4 text-slate-300" />
           <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-cyan-400 animate-ping" />
@@ -136,7 +136,7 @@ export default function Header({
 
         {/* Dispatcher Avatar */}
         <div className="flex items-center gap-2.5 pl-3 border-l border-slate-800/80">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-pink-500 p-0.5 shadow-md shadow-cyan-500/20">
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-purple-500 to-pink-500 p-0.5 shadow-md shadow-cyan-500/20">
             <div className="h-full w-full bg-slate-950 rounded-[10px] flex items-center justify-center text-cyan-300 font-extrabold text-xs font-mono">
               HQ
             </div>
@@ -152,3 +152,4 @@ export default function Header({
     </header>
   );
 }
+

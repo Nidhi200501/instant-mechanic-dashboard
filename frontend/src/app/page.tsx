@@ -96,45 +96,77 @@ export default function DashboardPage() {
         />
 
         <main className="p-6 max-w-7xl w-full mx-auto space-y-6">
+          
+          {/* Live Marquee Operational Ticker */}
+          <div className="overflow-hidden rounded-xl bg-slate-950/80 border border-cyan-500/30 p-2.5 shadow-xl backdrop-blur-md hud-box">
+            <div className="animate-ticker text-xs font-mono text-cyan-300 gap-8 items-center">
+              <span className="flex items-center gap-2 shrink-0">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+                <strong className="text-white">LIVE TELEMETRY:</strong> Sector 4 Engine Tow Dispatched (Mech #102)
+              </span>
+              <span className="text-slate-600">•</span>
+              <span className="flex items-center gap-2 shrink-0">
+                <strong className="text-purple-400">FLUID AUDIT:</strong> EV Battery Jumpstart Completed ($240.00)
+              </span>
+              <span className="text-slate-600">•</span>
+              <span className="flex items-center gap-2 shrink-0">
+                <strong className="text-cyan-400">FLEET DISPATCH:</strong> 8 Mechanics Currently Active On Route
+              </span>
+              <span className="text-slate-600">•</span>
+              <span className="flex items-center gap-2 shrink-0">
+                <strong className="text-amber-400">LATENCY:</strong> Socket.io 100% Stream Sync Active
+              </span>
+              {/* Duplicate for smooth infinite ticker loop */}
+              <span className="flex items-center gap-2 shrink-0">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+                <strong className="text-white">LIVE TELEMETRY:</strong> Sector 4 Engine Tow Dispatched (Mech #102)
+              </span>
+              <span className="text-slate-600">•</span>
+              <span className="flex items-center gap-2 shrink-0">
+                <strong className="text-purple-400">FLUID AUDIT:</strong> EV Battery Jumpstart Completed ($240.00)
+              </span>
+            </div>
+          </div>
+
           {/* Top Welcome Title */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
             <div>
-              <h2 className="text-xl font-bold text-slate-100 tracking-tight">
-                Instant Mechanic Operations Control
+              <h2 className="text-2xl font-black text-slate-100 tracking-tight gradient-text-cyan">
+                Instant Fleet Operations Control
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Real-time dispatch, active mechanic fleet tracking, and live revenue analytics
               </p>
             </div>
 
-            {/* Quick Filter Navigation */}
-            <div className="flex items-center gap-2">
+            {/* Quick Filter Navigation Buttons with Scroll Effects */}
+            <div className="flex items-center gap-2.5">
               <button
                 onClick={() => setActiveTab('overview')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`btn-scroll-effect px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                   activeTab === 'overview'
-                    ? 'bg-slate-800 text-slate-100 border border-slate-700'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 text-white border border-cyan-400/50 shadow-lg shadow-cyan-500/25'
+                    : 'bg-slate-950/80 text-slate-400 hover:text-slate-100 border border-slate-800'
                 }`}
               >
-                Overview
+                Overview Telemetry
               </button>
               <button
                 onClick={() => setActiveTab('bookings')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`btn-scroll-effect px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                   activeTab === 'bookings'
-                    ? 'bg-slate-800 text-slate-100 border border-slate-700'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 text-white border border-cyan-400/50 shadow-lg shadow-cyan-500/25'
+                    : 'bg-slate-950/80 text-slate-400 hover:text-slate-100 border border-slate-800'
                 }`}
               >
                 Live Bookings Table
               </button>
               <button
                 onClick={() => setActiveTab('mechanics')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`btn-scroll-effect px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                   activeTab === 'mechanics'
-                    ? 'bg-slate-800 text-slate-100 border border-slate-700'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 text-white border border-cyan-400/50 shadow-lg shadow-cyan-500/25'
+                    : 'bg-slate-950/80 text-slate-400 hover:text-slate-100 border border-slate-800'
                 }`}
               >
                 Fleet Mechanics ({mechanics?.length || 0})

@@ -84,9 +84,9 @@ export default function BookingsTable({
                 setStatusFilter(tab.id);
                 setPage(1);
               }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all duration-300 whitespace-nowrap active:scale-95 ${
+              className={`btn-scroll-effect px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all duration-300 whitespace-nowrap active:scale-95 ${
                 statusFilter === tab.id
-                  ? 'bg-gradient-to-r from-cyan-600 via-indigo-600 to-pink-600 text-white shadow-lg shadow-cyan-500/30 border border-cyan-400/30'
+                  ? 'bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 text-white shadow-lg shadow-cyan-500/30 border border-cyan-400/40'
                   : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/60'
               }`}
             >
@@ -265,14 +265,14 @@ export default function BookingsTable({
           <button
             onClick={() => setPage(Math.max(1, page - 1))}
             disabled={page === 1}
-            className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-40 text-xs font-mono font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow-sm"
+            className="btn-scroll-effect px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-40 text-xs font-mono font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow-sm"
           >
             <ChevronLeft className="h-4 w-4" /> PREV
           </button>
           <button
             onClick={() => setPage(Math.min(totalPages, page + 1))}
             disabled={page >= totalPages}
-            className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-40 text-xs font-mono font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow-sm"
+            className="btn-scroll-effect px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-40 text-xs font-mono font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow-sm"
           >
             NEXT <ChevronRight className="h-4 w-4" />
           </button>

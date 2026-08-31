@@ -80,7 +80,7 @@ export default function MechanicsGrid({ mechanics, isLoading }: MechanicsGridPro
 
               {/* Active Booking Badge if ON JOB */}
               {m.activeBooking ? (
-                <div className="bg-gradient-to-r from-indigo-950/70 to-purple-950/70 border border-indigo-500/40 rounded-xl p-3 shadow-lg">
+                <div className="bg-gradient-to-r from-indigo-950/70 to-purple-950/70 border border-indigo-500/40 rounded-xl p-3 shadow-lg mb-3">
                   <p className="text-[9px] uppercase font-black text-indigo-300 tracking-wider flex items-center gap-1">
                     <Sparkles className="h-3 w-3 text-indigo-400" /> Active Assigned Job
                   </p>
@@ -92,10 +92,16 @@ export default function MechanicsGrid({ mechanics, isLoading }: MechanicsGridPro
                   </p>
                 </div>
               ) : (
-                <div className="bg-slate-950/40 border border-slate-800/60 rounded-xl p-2.5 text-center text-[11px] text-slate-500 font-medium">
+                <div className="bg-slate-950/40 border border-slate-800/60 rounded-xl p-2.5 text-center text-[11px] text-slate-400 font-medium mb-3">
                   Available for immediate dispatch
                 </div>
               )}
+
+              {/* Action Direct Dispatch CTA with Scroll-Effect */}
+              <button className="btn-scroll-effect w-full py-2 px-3 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/50 text-cyan-300 text-xs font-mono font-bold flex items-center justify-center gap-2 transition-all">
+                <Wrench className="h-3.5 w-3.5 text-cyan-400" />
+                <span>DIRECT DISPATCH TELEMETRY</span>
+              </button>
             </div>
           </div>
         );
