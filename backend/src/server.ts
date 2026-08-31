@@ -22,7 +22,7 @@ const CORS_ORIGIN = process.env.CORS_ORIGIN || 'http://localhost:3000';
 initSocketIO(server, CORS_ORIGIN);
 
 // Middlewares
-app.use(cors({ origin: CORS_ORIGIN, credentials: true }));
+app.use(cors({ origin: '*', credentials: true }));
 app.use(express.json());
 
 // Healthcheck
